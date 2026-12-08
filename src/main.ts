@@ -7,6 +7,7 @@ import {
   getSettingWithDefault,
   getTimeZone,
   setupErrorHandling,
+  setupSentry,
   setupTheme,
   signalReady,
 } from '@screenly/edge-apps'
@@ -133,6 +134,7 @@ async function refreshData(apiKey: string, subdomain: string): Promise<void> {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+  setupSentry('bamboo-hr-app')
   setupErrorHandling()
   setupTheme()
 
