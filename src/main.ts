@@ -1,12 +1,14 @@
 import './css/style.css'
 import '@screenly/edge-apps/components'
 import {
+  getSetting,
   getCorsProxyUrl,
   formatLocalizedDate,
   getLocale,
   getSettingWithDefault,
   getTimeZone,
   setupErrorHandling,
+  setupSentry,
   setupTheme,
   signalReady,
 } from '@screenly/edge-apps'
@@ -133,6 +135,11 @@ async function refreshData(apiKey: string, subdomain: string): Promise<void> {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+  // The manifest documents enable_analytics as the switch for Sentry, and
+  // setupSentry() in @screenly/edge-apps doesn't read it yet.
+  if (getSetting<string>('enable_analytics') !== 'false') {
+    setupSentry('bamboo-hr-app')
+  }
   setupErrorHandling()
   setupTheme()
 
